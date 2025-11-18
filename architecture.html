@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura IoT - Diagrama de Capas</title>
+    <link rel="stylesheet" href="styles/architecture.css">
+</head>
+<body>
+    <div class="architecture-section">
+        <h1 class="section-title">Arquitectura en Capas del Sistema IoT</h1>
+        
+        <div class="architecture-description">
+            <p>Nuestra plataforma IoT está diseñada con una arquitectura en capas que permite escalabilidad, mantenibilidad y flexibilidad. Cada capa tiene responsabilidades específicas y se comunica con las capas adyacentes a través de interfaces bien definidas.</p>
+        </div>
+        
+        <div class="layers-container">
+            <!-- Capa de Presentación -->
+            <div class="layer presentation-layer" data-image="assets/Capa de Presentación.png">
+                <div class="layer-image">
+                    <img src="assets/Capa de Presentación.png" alt="Capa de Presentación">
+                </div>
+                <div class="layer-content">
+                    <h2 class="layer-title">
+                        <span class="layer-icon">🖥️</span>
+                        Capa de Presentación
+                    </h2>
+                    <div class="layer-description">
+                        <p>Interfaz de usuario donde los usuarios interactúan con el sistema IoT. Incluye dashboards, aplicaciones móviles y paneles de control que visualizan datos en tiempo real y permiten la gestión de dispositivos.</p>
+                        <p>Esta capa se comunica con la capa de microservicios mediante APIs RESTful y WebSockets para actualizaciones en tiempo real.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa de Microservicios -->
+            <div class="layer microservices-layer" data-image="assets/Capa de Microservicios.png">
+                <div class="layer-image">
+                    <img src="assets/Capa de Microservicios.png" alt="Capa de Microservicios">
+                </div>
+                <div class="layer-content">
+                    <h2 class="layer-title">
+                        <span class="layer-icon">⚙️</span>
+                        Capa de Microservicios
+                    </h2>
+                    <div class="layer-description">
+                        <p>Arquitectura de servicios desacoplados que procesan datos, ejecutan lógica de negocio y gestionan la comunicación entre diferentes componentes del sistema IoT.</p>
+                        <p>Cada microservicio tiene una responsabilidad específica como gestión de usuarios, procesamiento de datos, notificaciones o análisis predictivo.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa de Almacenamiento -->
+            <div class="layer storage-layer" data-image="assets/Capa de Almacenamiento.png">
+                <div class="layer-image">
+                    <img src="assets/Capa de Almacenamiento.png" alt="Capa de Almacenamiento">
+                </div>
+                <div class="layer-content">
+                    <h2 class="layer-title">
+                        <span class="layer-icon">💾</span>
+                        Capa de Almacenamiento
+                    </h2>
+                    <div class="layer-description">
+                        <p>Sistemas de bases de datos y almacenamiento que guardan la información recopilada de los dispositivos IoT. Utilizamos bases de datos relacionales para datos transaccionales y NoSQL para datos de series temporales.</p>
+                        <p>Esta capa incluye estrategias de backup, replicación y recuperación ante desastres para garantizar la disponibilidad de los datos.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa de Gateway -->
+            <div class="layer gateway-layer" data-image="assets/Capa de Gateway.png">
+                <div class="layer-image">
+                    <img src="assets/Capa de Gateway.png" alt="Capa de Gateway">
+                </div>
+                <div class="layer-content">
+                    <h2 class="layer-title">
+                        <span class="layer-icon">🔀</span>
+                        Capa de Gateway
+                    </h2>
+                    <div class="layer-description">
+                        <p>Dispositivos intermediarios que recopilan datos de los sensores IoT, realizan preprocesamiento y facilitan la comunicación entre los dispositivos y la nube.</p>
+                        <p>Los gateways implementan protocolos de comunicación como MQTT, CoAP y HTTP, y pueden realizar filtrado, agregación y compresión de datos para optimizar el ancho de banda.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa de Dispositivos IoT -->
+            <div class="layer iot-devices-layer" data-image="assets/Capa de Dispositivos IoT.png">
+                <div class="layer-image">
+                    <img src="assets/Capa de Dispositivos IoT.png" alt="Capa de Dispositivos IoT">
+                </div>
+                <div class="layer-content">
+                    <h2 class="layer-title">
+                        <span class="layer-icon">📡</span>
+                        Capa de Dispositivos IoT
+                    </h2>
+                    <div class="layer-description">
+                        <p>Dispositivos físicos, sensores y actuadores que recopilan datos del entorno físico y ejecutan acciones según las instrucciones recibidas del sistema.</p>
+                        <p>Incluye sensores de temperatura, humedad, movimiento, así como actuadores para controlar luces, motores y otros dispositivos físicos. Estos dispositivos pueden operar con restricciones de energía y conectividad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal para imagen en grande -->
+        <div id="imageModal" class="modal">
+            <span class="close-btn">&times;</span>
+            <img class="modal-content" id="modalImage">
+            <div id="imageCaption"></div>
+        </div>
+        
+        <div class="navigation-links">
+            <a href="index.html" class="nav-btn">Página Principal</a>
+            <a href="data-flow.html" class="nav-btn">Flujo de Datos</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar modal para imágenes grandes
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const captionText = document.getElementById('imageCaption');
+            const closeBtn = document.querySelector('.close-btn');
+            
+            // Agregar evento click a todas las imágenes de las capas
+            document.querySelectorAll('.layer-image img').forEach(img => {
+                img.addEventListener('click', function() {
+                    const layer = this.closest('.layer');
+                    const layerTitle = layer.querySelector('.layer-title').textContent;
+                    const imageSrc = layer.getAttribute('data-image');
+                    
+                    modal.style.display = 'block';
+                    modalImg.src = imageSrc;
+                    captionText.innerHTML = layerTitle;
+                });
+            });
+            
+            // Cerrar modal
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // Cerrar modal al hacer click fuera de la imagen
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Manejo de errores en imágenes
+            document.querySelectorAll('img').forEach(img => {
+                img.onerror = function() {
+                    this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjhmOWZhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0jOTk5IHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbWFnZW4gbm8gZGlzcG9uaWJsZTwvdGV4dD48L3N2Zz4=';
+                    this.alt = 'Imagen no disponible';
+                };
+            });
+        });
+    </script>
+</body>
+</html>

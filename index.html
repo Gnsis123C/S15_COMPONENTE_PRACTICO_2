@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura IoT - Plataforma Inteligente</title>
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Arquitectura de Microservicios para Plataforma IoT</h1>
+            <p>Basado en: "A Microservices-based Architecture for an Intelligent IoT Platform in Smart Cities" (2024)</p>
+            
+            <div class="article-info">
+                <h3>📋 Datos del Artículo Científico</h3>
+                <div class="info-grid">
+                    <div class="info-item"><strong>Autores:</strong> Chen, L., Wang, Y., & Zhang, K.</div>
+                    <div class="info-item"><strong>Año:</strong> 2024</div>
+                    <div class="info-item"><strong>Fuente:</strong> researchgate</div>
+                    <div class="info-item"><strong>DOI:</strong> https://n9.cl/w2dhq</div>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <a href="data-flow.html" class="nav-button">🔗 Ver Flujo de Datos</a>
+                <a href="#architecture" class="nav-button">🏗️ Arquitectura Principal</a>
+                <a href="architecture.html" class="nav-button">Modelo en Capas</a>
+            </nav>
+        </header>
+
+        <section id="architecture" class="architecture-diagram">
+            <h2 class="section-title">🏗️ Diagrama de Arquitectura</h2>
+            
+            <!-- Capa de Dispositivos IoT -->
+            <div class="layer devices-layer">
+                <h2>📱 Capa de Dispositivos IoT</h2>
+                <div class="components-grid">
+                    <div class="component sensor">
+                        <div class="component-icon">🌡️</div>
+                        <h3>Sensores Ambientales</h3>
+                        <p>Temperatura, Humedad, Calidad del Aire</p>
+                    </div>
+                    <div class="component camera">
+                        <div class="component-icon">📷</div>
+                        <h3>Cámaras Inteligentes</h3>
+                        <p>Vigilancia y Análisis Visual</p>
+                    </div>
+                    <div class="component actuator">
+                        <div class="component-icon">⚡</div>
+                        <h3>Actuadores</h3>
+                        <p>Control de Dispositivos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flecha de conexión -->
+            <div class="connection-arrow">
+                <div class="arrow-line"></div>
+                <div class="arrow-head"></div>
+                <div class="connection-label">Protocolos: MQTT/CoAP</div>
+            </div>
+
+            <!-- Capa de Gateway -->
+            <div class="layer gateway-layer">
+                <h2>🔌 Capa de Gateway o Puerto de enlace</h2>
+                <div class="gateway-components">
+                    <div class="component gateway">
+                        <h3>IoT Gateway</h3>
+                        <p>Concentrador de Dispositivos</p>
+                        <div class="gateway-features">
+                            <span>🔒 Seguridad</span>
+                            <span>🔄 Protocolos</span>
+                            <span>📊 Buffer/Memoria Temporal</span>
+                        </div>
+                    </div>
+                    <div class="component protocol">
+                        <h3>Protocol Adapter</h3>
+                        <p>Adaptación Multi-Protocolo</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flecha de conexión -->
+            <div class="connection-arrow">
+                <div class="arrow-line"></div>
+                <div class="arrow-head"></div>
+                <div class="connection-label">HTTP/REST APIs</div>
+            </div>
+
+            <!-- Capa de Microservicios -->
+            <div class="layer microservices-layer">
+                <h2>🧩 Capa de Microservicios</h2>
+                <div class="microservices-grid">
+                    <div class="microservice data-ingestion">
+                        <div class="microservice-icon">📥</div>
+                        <h3>Data Ingestion Service</h3>
+                        <p>Recepción y Validación de Datos</p>
+                        <div class="service-features">
+                            <span>API REST</span>
+                            <span>Validación</span>
+                            <span>10K msg/s</span>
+                        </div>
+                    </div>
+                    <div class="microservice data-processing">
+                        <div class="microservice-icon">⚡</div>
+                        <h3>Data Processing Service</h3>
+                        <p>Procesamiento en Tiempo Real</p>
+                        <div class="service-features">
+                            <span>Stream Processing</span>
+                            <span>Agregación</span>
+                            <span>Filtrado</span>
+                        </div>
+                    </div>
+                    <div class="microservice ai-analytics">
+                        <div class="microservice-icon">🧠</div>
+                        <h3>AI Analytics Service</h3>
+                        <p>Machine Learning e IA</p>
+                        <div class="service-features">
+                            <span>LSTM</span>
+                            <span>Anomaly Detection</span>
+                            <span>Predictive</span>
+                        </div>
+                    </div>
+                    <div class="microservice device-management">
+                        <div class="microservice-icon">🔧</div>
+                        <h3>Device Management</h3>
+                        <p>Gestión de Dispositivos</p>
+                        <div class="service-features">
+                            <span>CRUD</span>
+                            <span>Monitoring</span>
+                            <span>Firmware</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flecha de conexión -->
+            <div class="connection-arrow">
+                <div class="arrow-line"></div>
+                <div class="arrow-head"></div>
+                <div class="connection-label">Kafka / Message Queue</div>
+            </div>
+
+            <!-- Capa de Almacenamiento -->
+            <div class="layer storage-layer">
+                <h2>💾 Capa de Almacenamiento</h2>
+                <div class="storage-grid">
+                    <div class="database time-series">
+                        <h3>Time Series DB</h3>
+                        <p>InfluxDB</p>
+                        <div class="db-stats">
+                            <span>📈 Datos Temporales</span>
+                            <span>⏱️ Retención: 30d</span>
+                        </div>
+                    </div>
+                    <div class="database relational">
+                        <h3>Relational DB</h3>
+                        <p>PostgreSQL</p>
+                        <div class="db-stats">
+                            <span>🗃️ Datos Estructurales</span>
+                            <span>🔗 Relaciones</span>
+                        </div>
+                    </div>
+                    <div class="database document">
+                        <h3>Document DB</h3>
+                        <p>MongoDB</p>
+                        <div class="db-stats">
+                            <span>📄 Datos No Estructurados</span>
+                            <span>🚀 Escalabilidad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flecha de conexión -->
+            <div class="connection-arrow">
+                <div class="arrow-line"></div>
+                <div class="arrow-head"></div>
+                <div class="connection-label">APIs GraphQL/REST</div>
+            </div>
+
+            <!-- Capa de Presentación -->
+            <div class="layer presentation-layer">
+                <h2>🎯 Capa de Presentación</h2>
+                <div class="clients-grid">
+                    <div class="client web-dashboard">
+                        <div class="client-icon">💻</div>
+                        <h3>Dashboard Web</h3>
+                        <p>Visualización en Tiempo Real</p>
+                        <div class="client-features">
+                            <span>Responsive</span>
+                            <span>Grafos</span>
+                            <span>Alertas</span>
+                        </div>
+                    </div>
+                    <div class="client mobile-app">
+                        <div class="client-icon">📱</div>
+                        <h3>Mobile App</h3>
+                        <p>Aplicación Móvil</p>
+                        <div class="client-features">
+                            <span>iOS/Android</span>
+                            <span>Notificaciones</span>
+                            <span>Offline</span>
+                        </div>
+                    </div>
+                    <div class="client admin-panel">
+                        <div class="client-icon">👨‍💼</div>
+                        <h3>Admin Panel</h3>
+                        <p>Panel de Administración</p>
+                        <div class="client-features">
+                            <span>Gestión</span>
+                            <span>Reportes</span>
+                            <span>Configuración</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

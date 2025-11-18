@@ -1,0 +1,33 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+    <!-- Diagrama de Arquitectura General -->
+    <defs>
+        <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#667eea"/>
+            <stop offset="100%" stop-color="#764ba2"/>
+        </linearGradient>
+    </defs>
+    
+    <!-- Capas de Arquitectura -->
+    <rect x="50" y="50" width="700" height="500" rx="10" fill="url(#gradient1)" opacity="0.1"/>
+    
+    <!-- Dispositivos -->
+    <circle cx="400" cy="100" r="30" fill="#27ae60"/>
+    <text x="400" y="100" text-anchor="middle" fill="white" font-weight="bold">IoT</text>
+    
+    <!-- Gateway -->
+    <rect x="350" cy="200" width="100" height="60" rx="10" fill="#f39c12"/>
+    <text x="400" y="230" text-anchor="middle" fill="white" font-weight="bold">Gateway</text>
+    
+    <!-- Microservicios -->
+    <g transform="translate(200, 300)">
+        <rect x="0" y="0" width="80" height="80" rx="10" fill="#3498db"/>
+        <text x="40" y="40" text-anchor="middle" fill="white">Data</text>
+        <text x="40" y="55" text-anchor="middle" fill="white" font-size="12">Ingestion</text>
+    </g>
+    
+    <!-- Flechas de conexión -->
+    <path d="M400 130 L400 170" stroke="#3498db" stroke-width="3" fill="none"/>
+    <path d="M400 260 L400 300" stroke="#3498db" stroke-width="3" fill="none"/>
+    
+    <!-- Más elementos del diagrama... -->
+</svg>
